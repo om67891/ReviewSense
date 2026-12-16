@@ -1,0 +1,14 @@
+# Final Test Results Ledger — ReviewSense
+
+| Test Run | Exact Command | Outcome | Timestamp / Notes |
+| --- | --- | --- | --- |
+| **Legacy SHA-256 Check** | `backend\.venv\Scripts\python.exe -c "...legacy/CHECKSUMS.json..."` | **PASS (`14/14`)** | Post final edits; `git status` shows untouched root legacy files. |
+| **Backend Lint** | `cd backend && .\.venv\Scripts\ruff.exe check app tests` | **PASS (`0` errors)** | Clean across `app/` and `tests/`. |
+| **Backend Unit & Integration (`not live`)** | `cd backend && .\.venv\Scripts\python.exe -m pytest tests -m "not live" -v` | **PASS (`41/41`)** | `41 passed, 4 deselected in 6.13s–6.38s`; covers Alembic, demo reconciliation, 4 marketplaces, durable batching (`/step`, pause/resume, `all`, `2500`), NLP `5G` + mismatch regressions, security/SSRF/RAG. |
+| **Live Connector Tests (T03)** | `cd backend && $env:RUN_LIVE_TESTS="1"; .\.venv\Scripts\python.exe -m pytest tests/test_live_t03.py -m live -v` | **PASS (`4/4`)** | Executed prior to UI/NLP-only edits (`ingestion.py`, `pipeline.py`, `flipkart.py` metadata fallback): verified live Flipkart (`3` categories), Amazon India (`/dp/` Page 1 Playwright), Myntra (`3` categories Gateway v1), and Meesho honest `HTTP 403` block. |
+| **NLP Benchmark (T05)** | `backend\.venv\Scripts\python.exe scripts\evaluate_nlp_models.py` | **PASS** | Post final `pipeline.py` edits (`220` reviews, `271` aspect annotations): Held-out Macro-F1 **`0.7525`**, Accuracy **`0.7625`** (TextBlob `0.4316`, VADER `0.4858`), ABSA F1 **`0.9021`**, Polarity Acc **`0.7929`**. |
+| **Scale Benchmark (T09)** | `backend\.venv\Scripts\python.exe scripts\benchmark_local.py` | **PASS** | `100` (`2.79s`, `8.5 MB`), `1,000` (`24.628s`, `31.0 MB`), `5,000` (`121.775s`, `129.6 MB`), `10,000` (`208.484s`, `247.4 MB`, p50 `127.63ms`, p95 `177.68ms`). |
+| **Frontend Static & Unit** | `cd frontend && npm run typecheck && npm run lint && npm test && npm run build` | **PASS** | `tsc`: `0` errors; `eslint --max-warnings=0`: `0` warnings; `vitest`: `4/4` passed (`6.54s`); `next build`: clean static optimization (note: `ResultsPanel.tsx` ARIA `role="img"` fix applied and `next build` re-verified cleanly in `22s`). |
+| **Playwright E2E + Axe (8 Widths)** | `cd frontend && npx playwright test` (`msedge` & `PW_CHANNEL=chrome`) | **PASS (Edge `21.9s`, Chrome `19.7s`)** | Run on final production build across `320`, `360`, `390`, `430`, `768`, `1024`, `1440`, `1920px`, mobile drawer, dark mode, redirects, CSV/PDF/Compare flow, `0` console/5xx errors, `0` serious/critical Axe WCAG 2.0 AA violations. |
+| **Vercel Bundle Weight Check** | Site-packages breakdown script | **PASS (`124.5 MB`)** | `backend/requirements.txt` runtime excludes `407.9 MB` dev packages (`scipy`, `numpy`, `pandas`, `sklearn`, `playwright`, `langgraph*`), remaining well below `500 MB`. |
+| **Vercel Cloud Smoke (T10)** | Pending owner CLI deployment | **PENDING** | Awaits `vercel login` & `vercel deploy` by owner. |

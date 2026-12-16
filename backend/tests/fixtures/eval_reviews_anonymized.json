@@ -1,0 +1,2000 @@
+{
+  "label_policy": "Four-class sentiment (positive, negative, neutral, mixed) annotated independently of star rating across electronics, fashion, beauty, kitchen, logistics, short, Hindi, Hinglish, negation, and sarcasm slices. Mixed applies when a review expresses clear positive and negative opinions across clauses/aspects.",
+  "dev": [
+    {
+      "id": "dev-01",
+      "text": "Excellent camera and crisp 120hz display, super happy with this phone!",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "camera": "positive",
+        "display": "positive"
+      }
+    },
+    {
+      "id": "dev-02",
+      "text": "Worst battery backup ever, heating problem while normal browsing.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "battery": "negative",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "dev-03",
+      "text": "Received the package today. Will test for a week and update.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-04",
+      "text": "Excellent camera but poor battery backup",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "camera": "positive",
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "dev-05",
+      "text": "Good",
+      "label": "positive",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-06",
+      "text": "Battery is not good and charging is not fast at all",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "dev-07",
+      "text": "Bahut achcha product hai, paisa wasool aur battery bhi mast chalta hai",
+      "label": "positive",
+      "category": "hinglish",
+      "expected_aspects": {
+        "battery": "positive",
+        "value": "positive"
+      }
+    },
+    {
+      "id": "dev-08",
+      "text": "Camera bilkul bekar hai, battery bhi accha nahi hai",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "camera": "negative",
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "dev-09",
+      "text": "कैमरा बहुत अच्छा है लेकिन बैटरी बहुत खराब है",
+      "label": "mixed",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-10",
+      "text": "Oh great, another broken lid right out of the box. Totally useless.",
+      "label": "negative",
+      "category": "sarcasm",
+      "expected_aspects": {
+        "build_quality": "negative",
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "dev-11",
+      "text": "Pure cotton fabric feels very soft and breathable in summer heat.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "material_fabric": "positive"
+      }
+    },
+    {
+      "id": "dev-12",
+      "text": "Fit is way too tight around the sleeves and sizing chart was misleading.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "dev-13",
+      "text": "Cute design on the kurta but fabric shrinks badly after first wash.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "design": "positive",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "dev-14",
+      "text": "Rich matte shade, pigmented in a single swipe and does not smudge.",
+      "label": "positive",
+      "category": "beauty_pos",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "dev-15",
+      "text": "Ordered shade nude rose, packaging arrived sealed on Tuesday afternoon.",
+      "label": "neutral",
+      "category": "beauty_neutral",
+      "expected_aspects": {
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "dev-16",
+      "text": "No heating issue and camera is not bad at all",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "heating": "positive",
+        "camera": "positive"
+      }
+    },
+    {
+      "id": "dev-17",
+      "text": "Sound quality and bass are amazing for this price!",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "audio": "positive",
+        "value": "positive"
+      }
+    },
+    {
+      "id": "dev-18",
+      "text": "Mic quality is pathetic during calls and bluetooth keeps disconnecting.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "audio": "negative",
+        "connectivity": "negative"
+      }
+    },
+    {
+      "id": "dev-19",
+      "text": "Display is bright and smooth, however heating issue ruins gaming.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "display": "positive",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "dev-20",
+      "text": "Waste of money, stopped working in two days.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "value": "negative"
+      }
+    },
+    {
+      "id": "dev-21",
+      "text": "Standard delivery time, item came inside a cardboard box.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "delivery": "neutral",
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "dev-22",
+      "text": "Kapda bahut soft hai aur fitting bilkul sahi aayi hai",
+      "label": "positive",
+      "category": "hinglish",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "fit_size": "positive"
+      }
+    },
+    {
+      "id": "dev-23",
+      "text": "Fitting bilkul kharab hai, kapda bhi ghatiya aur rough hai",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "dev-24",
+      "text": "Stainless steel body is sturdy and lid fits tightly.",
+      "label": "positive",
+      "category": "kitchen_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "dev-25",
+      "text": "Flimsy plastic handle broke on day one, terrible build quality.",
+      "label": "negative",
+      "category": "kitchen_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "dev-26",
+      "text": "Superb performance and fast charging, worth every penny.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "performance": "positive",
+        "battery": "positive",
+        "value": "positive"
+      }
+    },
+    {
+      "id": "dev-27",
+      "text": "Delivery was fast, however the product build quality feels cheap.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "delivery": "positive",
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "dev-28",
+      "text": "Item matches the listing photos.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-29",
+      "text": "यह फोन बहुत बढ़िया है और कैमरा शानदार है",
+      "label": "positive",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-30",
+      "text": "बहुत बेकार प्रोडक्ट है, पैसा बर्बाद हो गया",
+      "label": "negative",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-31",
+      "text": "True to size fit, sleek style, and affordable price.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "design": "positive",
+        "value": "positive"
+      }
+    },
+    {
+      "id": "dev-32",
+      "text": "Nice shade for daily office wear, though packaging box was slightly crushed.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "dev-33",
+      "text": "Touch screen is unresponsive near the corners.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "display": "negative"
+      }
+    },
+    {
+      "id": "dev-34",
+      "text": "5g network signal is strong and wifi pairing is super quick.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "connectivity": "positive"
+      }
+    },
+    {
+      "id": "dev-35",
+      "text": "Bought the M size according to size chart.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "fit_size": "neutral"
+      }
+    },
+    {
+      "id": "dev-36",
+      "text": "Okay for basic tasks, nothing extraordinary.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-37",
+      "text": "Sound mast hai bhai, lekin mic thoda kharab hai calling me",
+      "label": "mixed",
+      "category": "hinglish",
+      "expected_aspects": {
+        "audio": "mixed"
+      }
+    },
+    {
+      "id": "dev-38",
+      "text": "Loved the breathable cloth, stitching is neat and durable.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "dev-39",
+      "text": "Glossy finish smudges onto everything and feels sticky.",
+      "label": "negative",
+      "category": "beauty_neg",
+      "expected_aspects": {
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "dev-40",
+      "text": "Great camera photos, horrible heating when recording 4k video.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "camera": "positive",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "dev-41",
+      "text": "Fast shipping and genuine sealed box arrived on time.",
+      "label": "positive",
+      "category": "logistics_pos",
+      "expected_aspects": {
+        "delivery": "positive",
+        "packaging": "positive"
+      }
+    },
+    {
+      "id": "dev-42",
+      "text": "Courier delivery delayed by five days with zero updates.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "delivery": "negative"
+      }
+    },
+    {
+      "id": "dev-43",
+      "text": "Zero lag while multitasking and smooth gaming frame rates.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "performance": "positive"
+      }
+    },
+    {
+      "id": "dev-44",
+      "text": "Constant lag and hanging makes normal apps frustrating.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "dev-45",
+      "text": "Price is high, yet durability and stainless steel finish are solid.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "dev-46",
+      "text": "Box contains charger, cable, and user manual.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-47",
+      "text": "Awesome",
+      "label": "positive",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-48",
+      "text": "Pathetic",
+      "label": "negative",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-49",
+      "text": "Camera quality is not terrible, actually pretty sharp in daylight.",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "camera": "positive"
+      }
+    },
+    {
+      "id": "dev-50",
+      "text": "Stylish look on this kettle but cord length is too short.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "design": "positive"
+      }
+    },
+    {
+      "id": "dev-51",
+      "text": "Comfortable sneakers with durable sole and light weight feel.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "dev-52",
+      "text": "Zipper broke after one week, awful stitching quality.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "dev-53",
+      "text": "Delivered earlier than estimated.",
+      "label": "positive",
+      "category": "short",
+      "expected_aspects": {
+        "delivery": "positive"
+      }
+    },
+    {
+      "id": "dev-54",
+      "text": "Package was unsealed and looked tampered.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "dev-55",
+      "text": "Average battery backup, works for one standard workday.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "dev-56",
+      "text": "Display is crisp, although sound speaker volume is weak.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "display": "positive",
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "dev-57",
+      "text": "Bahut slow performance hai aur battery bhi drain hota hai",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "performance": "negative",
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "dev-58",
+      "text": "Value for money phone with clean display brightness.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "value": "positive",
+        "display": "positive"
+      }
+    },
+    {
+      "id": "dev-59",
+      "text": "Good fit, however cotton cloth is a bit thin and rough.",
+      "label": "mixed",
+      "category": "mixed",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "dev-60",
+      "text": "Product weight is 420 grams.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    }
+  ],
+  "held_out": [
+    {
+      "id": "ho-001",
+      "text": "Superb daylight camera photos and super fast 5g connectivity.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "camera": "positive",
+        "connectivity": "positive"
+      }
+    },
+    {
+      "id": "ho-002",
+      "text": "Battery backup easily lasts two full days on moderate usage.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "battery": "positive"
+      }
+    },
+    {
+      "id": "ho-003",
+      "text": "Pure cotton shirt has soft fabric texture and comfortable sleeves fit.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "fit_size": "positive"
+      }
+    },
+    {
+      "id": "ho-004",
+      "text": "Matte shade looks classy and stays smudge proof all day.",
+      "label": "positive",
+      "category": "beauty_pos",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "ho-005",
+      "text": "Best value for money laptop bag with sturdy zipper and neat stitching.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "value": "positive",
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-006",
+      "text": "Crystal clear sound quality, punchy bass, and reliable bluetooth range.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "audio": "positive",
+        "connectivity": "positive"
+      }
+    },
+    {
+      "id": "ho-007",
+      "text": "Sleek slim design and vibrant amoled screen makes streaming awesome.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "design": "positive",
+        "display": "positive"
+      }
+    },
+    {
+      "id": "ho-008",
+      "text": "यह केतली बहुत बढ़िया है और जल्दी पानी गर्म करती है",
+      "label": "positive",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-009",
+      "text": "Processor speed is blazing fast with zero lag in heavy multitasking.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "performance": "positive"
+      }
+    },
+    {
+      "id": "ho-010",
+      "text": "No heating problem during charging and phone stays cool.",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "heating": "positive"
+      }
+    },
+    {
+      "id": "ho-011",
+      "text": "True to size kurti, vibrant color, very breathable fabric for humid weather.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "shade_finish": "positive",
+        "material_fabric": "positive"
+      }
+    },
+    {
+      "id": "ho-012",
+      "text": "Fast courier delivery and double sealed protective packaging.",
+      "label": "positive",
+      "category": "logistics_pos",
+      "expected_aspects": {
+        "delivery": "positive",
+        "packaging": "positive"
+      }
+    },
+    {
+      "id": "ho-013",
+      "text": "Mast display aur camera quality bhi zabardast hai is budget me.",
+      "label": "positive",
+      "category": "hinglish",
+      "expected_aspects": {
+        "display": "positive",
+        "camera": "positive",
+        "value": "positive"
+      }
+    },
+    {
+      "id": "ho-014",
+      "text": "Heavy stainless steel cooker feels very durable and safe.",
+      "label": "positive",
+      "category": "kitchen_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-015",
+      "text": "Loved the subtle fragrance and moisturizing finish on skin.",
+      "label": "positive",
+      "category": "beauty_pos",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "ho-016",
+      "text": "Awesome ANC earbuds, call quality is surprisingly clear outdoors.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "audio": "positive"
+      }
+    },
+    {
+      "id": "ho-017",
+      "text": "Worth every penny! Happy with screen brightness and smooth touch.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "value": "positive",
+        "display": "positive"
+      }
+    },
+    {
+      "id": "ho-018",
+      "text": "No shrinkage after washing and color did not fade at all.",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "ho-019",
+      "text": "Pocket friendly price with genuinely impressive selfie pictures.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "value": "positive",
+        "camera": "positive"
+      }
+    },
+    {
+      "id": "ho-020",
+      "text": "Sole grip is strong and shoes feel super comfy for daily walks.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-021",
+      "text": "Paisa wasool earbuds, sound clarity bahut badhiya hai.",
+      "label": "positive",
+      "category": "hinglish",
+      "expected_aspects": {
+        "value": "positive",
+        "audio": "positive"
+      }
+    },
+    {
+      "id": "ho-022",
+      "text": "Brilliant fast charging takes battery from 10 to 80 in minutes.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "battery": "positive"
+      }
+    },
+    {
+      "id": "ho-023",
+      "text": "Glass lid looks premium and handle stays comfortable to hold.",
+      "label": "positive",
+      "category": "kitchen_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-024",
+      "text": "Wi-Fi speed and bluetooth pairing work effortlessly every time.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "connectivity": "positive"
+      }
+    },
+    {
+      "id": "ho-025",
+      "text": "फैब्रिक बहुत सॉफ्ट है और फिटिंग भी अच्छी है",
+      "label": "positive",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-026",
+      "text": "Camera night photo detail is fantastic for a mid-range device.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "camera": "positive"
+      }
+    },
+    {
+      "id": "ho-027",
+      "text": "Collar and cuffs sit neatly, true to size chart measurement.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "fit_size": "positive"
+      }
+    },
+    {
+      "id": "ho-028",
+      "text": "Pigmented tint gives a natural healthy glow without dryness.",
+      "label": "positive",
+      "category": "beauty_pos",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "ho-029",
+      "text": "Solid performance with snapdragon chip, smooth 120hz scrolling.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "performance": "positive",
+        "display": "positive"
+      }
+    },
+    {
+      "id": "ho-030",
+      "text": "Recommended! Everything arrived authentic and packed safely.",
+      "label": "positive",
+      "category": "logistics_pos",
+      "expected_aspects": {
+        "packaging": "positive"
+      }
+    },
+    {
+      "id": "ho-031",
+      "text": "Super",
+      "label": "positive",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-032",
+      "text": "Battery is not draining fast anymore after update, working great.",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "battery": "positive"
+      }
+    },
+    {
+      "id": "ho-033",
+      "text": "Stylish appearance and lightweight cotton cloth.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "design": "positive",
+        "material_fabric": "positive"
+      }
+    },
+    {
+      "id": "ho-034",
+      "text": "No complaints at all, sound is loud and bass is well balanced.",
+      "label": "positive",
+      "category": "negation",
+      "expected_aspects": {
+        "audio": "positive"
+      }
+    },
+    {
+      "id": "ho-035",
+      "text": "High quality bottle, no leakage and rugged build.",
+      "label": "positive",
+      "category": "kitchen_pos",
+      "expected_aspects": {
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-036",
+      "text": "Badiya look aur smooth performance, highly satisfied.",
+      "label": "positive",
+      "category": "hinglish",
+      "expected_aspects": {
+        "design": "positive",
+        "performance": "positive"
+      }
+    },
+    {
+      "id": "ho-037",
+      "text": "Shade matches swatches accurately and lasts 8 hours cleanly.",
+      "label": "positive",
+      "category": "beauty_pos",
+      "expected_aspects": {
+        "shade_finish": "positive"
+      }
+    },
+    {
+      "id": "ho-038",
+      "text": "On-time delivery and authentic seal intact.",
+      "label": "positive",
+      "category": "logistics_pos",
+      "expected_aspects": {
+        "delivery": "positive",
+        "packaging": "positive"
+      }
+    },
+    {
+      "id": "ho-039",
+      "text": "Excellent microphone clarity on office zoom calls.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "audio": "positive"
+      }
+    },
+    {
+      "id": "ho-040",
+      "text": "Soft breathable fabric keeps you comfortable throughout travel.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "material_fabric": "positive"
+      }
+    },
+    {
+      "id": "ho-041",
+      "text": "Outstanding amoled brightness even under bright noon sun.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "display": "positive"
+      }
+    },
+    {
+      "id": "ho-042",
+      "text": "Budget king! Affordable cost with durable plastic body.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "value": "positive",
+        "build_quality": "positive"
+      }
+    },
+    {
+      "id": "ho-043",
+      "text": "Good denim jeans, length is accurate and fabric feels strong.",
+      "label": "positive",
+      "category": "fashion_pos",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "material_fabric": "positive"
+      }
+    },
+    {
+      "id": "ho-044",
+      "text": "बैटरी बैकअप कमाल का है और चार्जिंग भी फास्ट है",
+      "label": "positive",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-045",
+      "text": "Great camera stabilization and crisp 4k recording.",
+      "label": "positive",
+      "category": "electronics_pos",
+      "expected_aspects": {
+        "camera": "positive"
+      }
+    },
+    {
+      "id": "ho-046",
+      "text": "Overpriced phone with terrible heating problem and fast battery drain.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "value": "negative",
+        "heating": "negative",
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "ho-047",
+      "text": "Waste of money, synthetic fabric feels itchy and rough on skin.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "value": "negative",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "ho-048",
+      "text": "Bluetooth keeps disconnecting every ten minutes, pathetic connectivity.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "connectivity": "negative"
+      }
+    },
+    {
+      "id": "ho-049",
+      "text": "Shipping delayed twice and arrived in a torn damaged box.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "delivery": "negative",
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "ho-050",
+      "text": "Blurry front camera photos and constant touch screen lag.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "camera": "negative",
+        "display": "negative",
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "ho-051",
+      "text": "Wonderful job sending a broken mug inside an unpadded envelope!",
+      "label": "negative",
+      "category": "sarcasm",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-052",
+      "text": "Size L was way too loose and fabric shrunk badly after wash.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "fit_size": "negative",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "ho-053",
+      "text": "Terrible smell and heavy dryness around lips, shade looks chalky.",
+      "label": "negative",
+      "category": "beauty_neg",
+      "expected_aspects": {
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "ho-054",
+      "text": "Bekar product hai, display dull hai aur performance bhi slow hai.",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "display": "negative",
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "ho-055",
+      "text": "Camera is not sharp and speaker audio is very noisy.",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "camera": "negative",
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-056",
+      "text": "Defective zipper jammed permanently on the first trip.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-057",
+      "text": "Waste",
+      "label": "negative",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-058",
+      "text": "Very disappointed, charger stopped working after three charges.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "ho-059",
+      "text": "Heavy gaming lags horribly and phone heats up to uncomfortable level.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "performance": "negative",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "ho-060",
+      "text": "Flimsy plastic handle cracked while lifting warm pan.",
+      "label": "negative",
+      "category": "kitchen_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-061",
+      "text": "कपड़ा बहुत घटिया है और सिलाई भी टूटी हुई है",
+      "label": "negative",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-062",
+      "text": "Mic voice breaks continuously during calls, useless earbuds.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-063",
+      "text": "Poor packaging seal was broken before courier delivered the parcel.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "packaging": "negative",
+        "delivery": "negative"
+      }
+    },
+    {
+      "id": "ho-064",
+      "text": "Display brightness is not good outdoors and 5g signal drops.",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "display": "negative",
+        "connectivity": "negative"
+      }
+    },
+    {
+      "id": "ho-065",
+      "text": "Shade oxidized within one hour and smudges onto clothes.",
+      "label": "negative",
+      "category": "beauty_neg",
+      "expected_aspects": {
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "ho-066",
+      "text": "Sleeves are ridiculously tight while length is awkwardly short.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "ho-067",
+      "text": "Bloatware apps keep freezing the system, sluggish experience.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "ho-068",
+      "text": "Glass lid shattered with minor bump, awful durability.",
+      "label": "negative",
+      "category": "kitchen_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-069",
+      "text": "Bahut bekaar battery backup, 3 ghante me khatam ho jati hai.",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "ho-070",
+      "text": "Not worth the money, cheap plastic finish feels hollow.",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "value": "negative",
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-071",
+      "text": "Received wrong defective sole on left shoe, forced to return.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-072",
+      "text": "Battery charging speed is painfully slow, takes four hours.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "ho-073",
+      "text": "Horrible customer experience, courier never attempted delivery.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "delivery": "negative"
+      }
+    },
+    {
+      "id": "ho-074",
+      "text": "Overheating problem while video calling and screen dims rapidly.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "heating": "negative",
+        "display": "negative"
+      }
+    },
+    {
+      "id": "ho-075",
+      "text": "Color faded badly in first gentle hand wash.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "ho-076",
+      "text": "बैटरी बिल्कुल बेकार है और फोन बहुत गर्म होता है",
+      "label": "negative",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-077",
+      "text": "Poor bass, tinny speaker sound, zero noise cancellation.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-078",
+      "text": "Touch does not respond smoothly when typing fast.",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "display": "negative"
+      }
+    },
+    {
+      "id": "ho-079",
+      "text": "Oh awesome, dead pixel straight out of the box!",
+      "label": "negative",
+      "category": "sarcasm",
+      "expected_aspects": {
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "ho-080",
+      "text": "Stitching came undone on sleeve seam before wearing once.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "build_quality": "negative",
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "ho-081",
+      "text": "Faltu shade hai aur skin me dryness hota hai.",
+      "label": "negative",
+      "category": "hinglish",
+      "expected_aspects": {
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "ho-082",
+      "text": "Disgusting smell out of the box, cheap synthetic cloth.",
+      "label": "negative",
+      "category": "fashion_neg",
+      "expected_aspects": {
+        "packaging": "negative",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "ho-083",
+      "text": "High latency makes audio out of sync during videos.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "connectivity": "negative",
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-084",
+      "text": "Refused refund despite clearly damaged packaging box.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "ho-085",
+      "text": "Worst selfie pictures even in bright rooms, completely noisy.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "camera": "negative"
+      }
+    },
+    {
+      "id": "ho-086",
+      "text": "Fit is not comfortable and cloth is too stiff.",
+      "label": "negative",
+      "category": "negation",
+      "expected_aspects": {
+        "fit_size": "negative",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "ho-087",
+      "text": "Broken lid hinge on day two, useless kitchen container.",
+      "label": "negative",
+      "category": "kitchen_neg",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-088",
+      "text": "Unresponsive fingerprint sensor and sluggish app launches.",
+      "label": "negative",
+      "category": "electronics_neg",
+      "expected_aspects": {
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "ho-089",
+      "text": "Horrible",
+      "label": "negative",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-090",
+      "text": "Delay in dispatch and wrong size packed inside.",
+      "label": "negative",
+      "category": "logistics_neg",
+      "expected_aspects": {
+        "delivery": "negative",
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "ho-091",
+      "text": "Delivery took 3 days. Standard box contents inside.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "delivery": "neutral",
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-092",
+      "text": "Just unboxed today, will share full feedback after two weeks.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-093",
+      "text": "Phone weighs 190 grams with silicone case attached.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-094",
+      "text": "Ordered black color in M size per chart.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "fit_size": "neutral"
+      }
+    },
+    {
+      "id": "ho-095",
+      "text": "Box includes USB-C cable and SIM ejector pin.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-096",
+      "text": "Regular everyday cotton tee, nothing remarkable either way.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-097",
+      "text": "Shade 04 is closer to brick brown than coral.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "shade_finish": "neutral"
+      }
+    },
+    {
+      "id": "ho-098",
+      "text": "Package handed over at apartment security gate yesterday.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-099",
+      "text": "Battery capacity is listed as 5000 mah on box.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "battery": "neutral"
+      }
+    },
+    {
+      "id": "ho-100",
+      "text": "Display size is 6.67 inches flat screen.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "display": "neutral"
+      }
+    },
+    {
+      "id": "ho-101",
+      "text": "Received on Friday via standard courier service.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "delivery": "neutral"
+      }
+    },
+    {
+      "id": "ho-102",
+      "text": "First impression looks standard for this product category.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-103",
+      "text": "Kettle capacity fits roughly four cups of water.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-104",
+      "text": "Shirt has full sleeves and button collar design.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "fit_size": "neutral",
+        "design": "neutral"
+      }
+    },
+    {
+      "id": "ho-105",
+      "text": "Tried bluetooth pairing once with android phone.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "connectivity": "neutral"
+      }
+    },
+    {
+      "id": "ho-106",
+      "text": "आज पार्सल मिला है, उपयोग करने के बाद लिखूंगा",
+      "label": "neutral",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-107",
+      "text": "Item matches seller description text.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-108",
+      "text": "Bought as a birthday gift for my cousin.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-109",
+      "text": "Charging adapter is 33W inside the retail box.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "battery": "neutral",
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-110",
+      "text": "Fabric label says 60 percent cotton 40 percent polyester.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "material_fabric": "neutral"
+      }
+    },
+    {
+      "id": "ho-111",
+      "text": "Average thickness jeans, standard pocket depth.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-112",
+      "text": "Replaced my older model after three years.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-113",
+      "text": "Using for basic calling and messaging work.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-114",
+      "text": "Tint comes in a 4 gram twist-up tube.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "shade_finish": "neutral"
+      }
+    },
+    {
+      "id": "ho-115",
+      "text": "Model variant is 8GB RAM 128GB storage.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-116",
+      "text": "Delivered by evening slot without calling.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "delivery": "neutral"
+      }
+    },
+    {
+      "id": "ho-117",
+      "text": "Okayish, neither impressive nor disappointing.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-118",
+      "text": "Size L measurements are 42 inch chest.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "fit_size": "neutral"
+      }
+    },
+    {
+      "id": "ho-119",
+      "text": "Package was sealed with brand sticker.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-120",
+      "text": "Purchased during festive sale event.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-121",
+      "text": "Average",
+      "label": "neutral",
+      "category": "short",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-122",
+      "text": "Testing battery over the weekend.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-123",
+      "text": "Neutral floral scent on the moisturizer.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "shade_finish": "neutral"
+      }
+    },
+    {
+      "id": "ho-124",
+      "text": "Container has a transparent plastic lid.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "build_quality": "neutral"
+      }
+    },
+    {
+      "id": "ho-125",
+      "text": "Comes with warranty card in box.",
+      "label": "neutral",
+      "category": "neutral",
+      "expected_aspects": {
+        "packaging": "neutral"
+      }
+    },
+    {
+      "id": "ho-126",
+      "text": "Sound mast hai bhai, lekin mic thoda kharab hai calling me",
+      "label": "mixed",
+      "category": "hinglish",
+      "expected_aspects": {
+        "audio": "mixed"
+      }
+    },
+    {
+      "id": "ho-127",
+      "text": "Great 120hz display, however battery drains fast on 5g.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "display": "positive",
+        "battery": "negative"
+      }
+    },
+    {
+      "id": "ho-128",
+      "text": "Fabric quality is super soft, though sleeves fit is too tight.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "ho-129",
+      "text": "Camera takes crisp daylight photos, yet overheating occurs during video.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "camera": "positive",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "ho-130",
+      "text": "Vibrant matte shade, but causes slight lip dryness after hours.",
+      "label": "mixed",
+      "category": "beauty_mixed",
+      "expected_aspects": {
+        "shade_finish": "mixed"
+      }
+    },
+    {
+      "id": "ho-131",
+      "text": "Fast courier delivery, however the outer box packaging arrived crushed.",
+      "label": "mixed",
+      "category": "logistics_mixed",
+      "expected_aspects": {
+        "delivery": "positive",
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "ho-132",
+      "text": "Sturdy stainless steel body, except plastic handle feels flimsy.",
+      "label": "mixed",
+      "category": "kitchen_mixed",
+      "expected_aspects": {
+        "build_quality": "mixed"
+      }
+    },
+    {
+      "id": "ho-133",
+      "text": "Awesome processor speed, although speaker sound lacks bass.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "performance": "positive",
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-134",
+      "text": "Sleek stylish design, yet overpriced compared to rivals.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "design": "positive",
+        "value": "negative"
+      }
+    },
+    {
+      "id": "ho-135",
+      "text": "Fitting sahi hai lekin cloth quality thoda rough hai.",
+      "label": "mixed",
+      "category": "hinglish",
+      "expected_aspects": {
+        "fit_size": "positive",
+        "material_fabric": "negative"
+      }
+    },
+    {
+      "id": "ho-136",
+      "text": "डिजाइन बहुत अच्छा है लेकिन बैटरी जल्दी खत्म होती है",
+      "label": "mixed",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-137",
+      "text": "Loved the pigmented color, however fragrance is overly strong.",
+      "label": "mixed",
+      "category": "beauty_mixed",
+      "expected_aspects": {
+        "shade_finish": "mixed"
+      }
+    },
+    {
+      "id": "ho-138",
+      "text": "Comfortable sneakers, but zipper on side pocket feels weak.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-139",
+      "text": "Fast charging works brilliantly, although night camera photos look noisy.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "battery": "positive",
+        "camera": "negative"
+      }
+    },
+    {
+      "id": "ho-140",
+      "text": "Good bluetooth range, yet call microphone picks up street noise.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "connectivity": "positive",
+        "audio": "negative"
+      }
+    },
+    {
+      "id": "ho-141",
+      "text": "Bright screen and smooth touch, except bloatware slows startup.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "display": "positive",
+        "performance": "negative"
+      }
+    },
+    {
+      "id": "ho-142",
+      "text": "Breathable pure cotton cloth, though color faded slightly after wash.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "shade_finish": "negative"
+      }
+    },
+    {
+      "id": "ho-143",
+      "text": "Affordable budget price, however stitching along collar looks messy.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "value": "positive",
+        "build_quality": "negative"
+      }
+    },
+    {
+      "id": "ho-144",
+      "text": "Nice glossy look on jar, yet glass lid does not seal tight.",
+      "label": "mixed",
+      "category": "kitchen_mixed",
+      "expected_aspects": {
+        "design": "positive"
+      }
+    },
+    {
+      "id": "ho-145",
+      "text": "Camera quality is superb, lekin heating problem gaming me aata hai.",
+      "label": "mixed",
+      "category": "hinglish",
+      "expected_aspects": {
+        "camera": "positive",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "ho-146",
+      "text": "Zero lag in daily apps, although bluetooth connectivity drops occasionally.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "performance": "positive",
+        "connectivity": "negative"
+      }
+    },
+    {
+      "id": "ho-147",
+      "text": "Great packaging seal, but delivery was delayed by four days.",
+      "label": "mixed",
+      "category": "logistics_mixed",
+      "expected_aspects": {
+        "packaging": "positive",
+        "delivery": "negative"
+      }
+    },
+    {
+      "id": "ho-148",
+      "text": "Size fits well around chest, yet length is too long.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "fit_size": "mixed"
+      }
+    },
+    {
+      "id": "ho-149",
+      "text": "Longlasting tint and smudge proof matte texture, though overpriced.",
+      "label": "mixed",
+      "category": "beauty_mixed",
+      "expected_aspects": {
+        "shade_finish": "positive",
+        "value": "negative"
+      }
+    },
+    {
+      "id": "ho-150",
+      "text": "Impressive display colors, but back camera struggles in dim light.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "display": "positive",
+        "camera": "negative"
+      }
+    },
+    {
+      "id": "ho-151",
+      "text": "Durable sole grip on trail shoes, however synthetic mesh feels warm.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "build_quality": "positive",
+        "heating": "negative"
+      }
+    },
+    {
+      "id": "ho-152",
+      "text": "Crisp audio clarity for music, yet earbuds cause ear discomfort after hour.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "audio": "positive"
+      }
+    },
+    {
+      "id": "ho-153",
+      "text": "Worth the cost for casual reading, though touch response lags sometimes.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "value": "positive",
+        "display": "negative"
+      }
+    },
+    {
+      "id": "ho-154",
+      "text": "Stylish handbag appearance, except outer box arrived damaged.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "design": "positive",
+        "packaging": "negative"
+      }
+    },
+    {
+      "id": "ho-155",
+      "text": "Smooth 5g browsing speed, yet battery gets warm when charging.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "connectivity": "positive"
+      }
+    },
+    {
+      "id": "ho-156",
+      "text": "कैमरा बेहतरीन है पर बैटरी बैकअप कमजोर है",
+      "label": "mixed",
+      "category": "hindi",
+      "expected_aspects": {}
+    },
+    {
+      "id": "ho-157",
+      "text": "Neat fabric weave, although size M runs a bit loose.",
+      "label": "mixed",
+      "category": "fashion_mixed",
+      "expected_aspects": {
+        "material_fabric": "positive",
+        "fit_size": "negative"
+      }
+    },
+    {
+      "id": "ho-158",
+      "text": "Solid steel bottle keeps water cold, except cap plastic feels cheap.",
+      "label": "mixed",
+      "category": "kitchen_mixed",
+      "expected_aspects": {
+        "build_quality": "mixed"
+      }
+    },
+    {
+      "id": "ho-159",
+      "text": "Fast shipping speed, however shade sent looked lighter than image.",
+      "label": "mixed",
+      "category": "beauty_mixed",
+      "expected_aspects": {
+        "delivery": "positive"
+      }
+    },
+    {
+      "id": "ho-160",
+      "text": "Great bass on wireless headphones, yet latency is noticeable in games.",
+      "label": "mixed",
+      "category": "electronics_mixed",
+      "expected_aspects": {
+        "audio": "positive",
+        "connectivity": "negative"
+      }
+    }
+  ]
+}

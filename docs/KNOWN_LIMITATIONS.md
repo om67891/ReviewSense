@@ -1,0 +1,7 @@
+# Known Limitations & Honest Scope Notes
+
+1. **Amazon India (`amazon.in`) Cloud Pagination Gate:** Without `ENRICHEDNOW_API_KEY` or `SCRAPPA_API_KEY`, Amazon India gates `/product-reviews/` pagination behind `/ap/signin` and blocks serverless HTTP fetches. Locally, Playwright extracts Page 1 (`8–9` reviews/product); the UI labels this candidly as `Page 1 preview locally`.
+2. **Meesho (`meesho.com`) Akamai WAF (`HTTP 403`):** Both `httpx` and ordinary Playwright receive `HTTP 403 Access Denied` from Akamai Edge (`edgesuite.net`) unless an authorized provider key (`UPSCRAPE_API_KEY` or `APIFY_API_TOKEN`) is supplied. UI surfaces this clearly and directs users to CSV/Text import.
+3. **Rule-Based Multilingual ABSA Boundaries:** ReviewSense Calibrated Hybrid achieves `0.7525` held-out Macro-F1 without any cloud LLM cost, but subtle sarcasm lacking negative lexical cues remains harder for deterministic lexicons (`mixed` recall `0.5429` on held-out).
+4. **Small Sample Statistical Caution:** When fewer than 50 reviews are retrieved (`very_limited` 1–9 or `small` 10–49), percentages reflect only those collected reviews and are accompanied by explicit limited-sample disclosures.
+5. **Ephemeral SQLite Fallback on Serverless:** Multi-batch persistence across Vercel cold starts and tab switches requires configuring an external `DATABASE_URL` (PostgreSQL); without it, Vercel serverless falls back safely to `/tmp/reviewsense_ephemeral.db`.

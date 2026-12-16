@@ -1,0 +1,77 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-reviewsense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reviewsense_local_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-reviewsense}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reviewsense} -d ${POSTGRES_DB:-reviewsense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-reviewsense}:${POSTGRES_PASSWORD:-reviewsense_local_pw}@postgres:5432/${POSTGRES_DB:-reviewsense}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-local-docker-secret}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      EMBEDDED_WORKER: "false"
+      DEMO_SEED_ON_STARTUP: "true"
+      ENRICHEDNOW_API_KEY: ${ENRICHEDNOW_API_KEY:-}
+      SCRAPPA_API_KEY: ${SCRAPPA_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.5-flash}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8000/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-reviewsense}:${POSTGRES_PASSWORD:-reviewsense_local_pw}@postgres:5432/${POSTGRES_DB:-reviewsense}
+      ENRICHEDNOW_API_KEY: ${ENRICHEDNOW_API_KEY:-}
+      SCRAPPA_API_KEY: ${SCRAPPA_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    command: ["python", "-m", "app.jobs.worker"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        INTERNAL_API_URL: http://backend:8000
+    environment:
+      INTERNAL_API_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  pgdata:

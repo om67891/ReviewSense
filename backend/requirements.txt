@@ -1,0 +1,23 @@
+# Lean runtime dependencies for ReviewSense backend & Vercel serverless Python (<150 MB unpacked)
+alembic==1.15.2
+bcrypt==5.1.0
+beautifulsoup4==4.12.3
+email_validator==2.2.0
+fastapi==0.116.1
+httpx==0.28.1
+lxml==5.4.0
+orjson==3.13.0
+passlib==1.7.4
+pgvector==0.4.0
+pillow==13.0.0
+psycopg2-binary==2.9.10
+pydantic==2.13.4
+pydantic-settings==2.10.1
+PyJWT==2.10.1
+python-dotenv==1.2.4
+python-multipart==0.0.20
+reportlab==4.3.1
+SQLAlchemy==2.0.42
+textblob==0.19.0
+uvicorn==0.35.0
+vaderSentiment==3.3.2

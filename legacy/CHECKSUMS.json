@@ -1,0 +1,72 @@
+{
+  "Quantiphi_NLP_Pipeline (1).ipynb": {
+    "size": 1354344,
+    "sha256": "a2287b1657144b87869d45df89d9c78d2c054269bdbe0b6b166e3d398089b4f4",
+    "legacy_match": true
+  },
+  "redmi_note14_reviews.csv": {
+    "size": 9686,
+    "sha256": "679f5c86cbc86d86fa9cb940906c861b11d9b88461f205a320616a70889fef27",
+    "legacy_match": true
+  },
+  "Quantiphi_Report.pdf": {
+    "size": 1142019,
+    "sha256": "fdf232d7116e1ddb2d3ed667019c052ff482f093a4cd156661a91394d2421b19",
+    "legacy_match": true
+  },
+  "README.md": {
+    "size": 2266,
+    "sha256": "3bbdee7bf3d926516ea68ab8752c47aa68f911d1a09c64b86e76a406f68716c8",
+    "legacy_match": true
+  },
+  "images/Image1.png": {
+    "size": 27639,
+    "sha256": "acf271b12f8dcc309956da33de03c2a00fedb9fdc27c7b48301dd369d6633b03",
+    "legacy_match": true
+  },
+  "images/Image10.png": {
+    "size": 72969,
+    "sha256": "6e671ce1822a3269ced84ea07ccb5306dd705a62e5943eaff37ef0983ade70b4",
+    "legacy_match": true
+  },
+  "images/Image2.png": {
+    "size": 18885,
+    "sha256": "f5efa5b244de4333b5b51dc510a655e8206d9faa556ed53f633f6b9567123c30",
+    "legacy_match": true
+  },
+  "images/Image3.png": {
+    "size": 41739,
+    "sha256": "24a71841effb0f0b504367c2915dd6bbe85a50a341cc12ce76dc6e6f5c5a545b",
+    "legacy_match": true
+  },
+  "images/Image4.png": {
+    "size": 43150,
+    "sha256": "bd803ab9189776f2ecb45f6fd382543a404ccf02513c77afb2e94141143c2417",
+    "legacy_match": true
+  },
+  "images/Image5.png": {
+    "size": 53362,
+    "sha256": "2b40162e67f3c6680b90923b520aa65bb09b47ec2402a94ff17efc764ed19635",
+    "legacy_match": true
+  },
+  "images/Image6.png": {
+    "size": 305803,
+    "sha256": "20769a18aaa49617677d1b7f2821cb67d5a8e3fde1cce617c12a0b47510416f2",
+    "legacy_match": true
+  },
+  "images/Image7.png": {
+    "size": 305120,
+    "sha256": "1289ace8bdfc82b211e8bcd19f09bb0ad59f809f84661150095b78b9eb879b35",
+    "legacy_match": true
+  },
+  "images/Image8.png": {
+    "size": 33832,
+    "sha256": "e9573ad51414d0a8ee602bc455d943bd5f20ac05c714866c24dd2386748bbc3c",
+    "legacy_match": true
+  },
+  "images/Image9.png": {
+    "size": 33473,
+    "sha256": "d4d575bf2849635fe96ac7ab7da528bd15ac550d901a0b2073633de078c0db8c",
+    "legacy_match": true
+  }
+}

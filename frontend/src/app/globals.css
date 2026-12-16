@@ -1,0 +1,79 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rs-bg: #ffffff;
+  --rs-surface: #f4f8f6;
+  --rs-card: #ffffff;
+  --rs-fg: #152d28;
+  --rs-muted: #47605a;
+  --rs-primary: #145343;
+  --rs-primary-btn: #145343;
+  --rs-primary-hover: #0f3d31;
+  --rs-primary-soft: #eaf4f0;
+  --rs-positive: #0f5a42;
+  --rs-positive-soft: #ebf7f2;
+  --rs-warning: #92400e;
+  --rs-warning-soft: #fef7e6;
+  --rs-negative: #991b1b;
+  --rs-negative-soft: #fef2f2;
+  --rs-neutral: #47605a;
+  --rs-neutral-soft: #eff4f2;
+  --rs-border: #dde8e3;
+  --rs-shadow-sm: 0 1px 2px rgba(21, 45, 40, 0.04);
+  --rs-shadow-md: 0 6px 20px rgba(21, 45, 40, 0.06);
+}
+
+.dark {
+  --rs-bg: #0b1512;
+  --rs-surface: #12211c;
+  --rs-card: #12211c;
+  --rs-fg: #ecf5f2;
+  --rs-muted: #9fb7af;
+  --rs-primary: #5eead4;
+  --rs-primary-btn: #145343;
+  --rs-primary-hover: #0f3d31;
+  --rs-primary-soft: rgba(94, 234, 212, 0.14);
+  --rs-positive: #34d399;
+  --rs-positive-soft: rgba(16, 185, 129, 0.15);
+  --rs-warning: #fbbf24;
+  --rs-warning-soft: rgba(245, 158, 11, 0.15);
+  --rs-negative: #f87171;
+  --rs-negative-soft: rgba(239, 68, 68, 0.15);
+  --rs-neutral: #9fb7af;
+  --rs-neutral-soft: rgba(159, 183, 175, 0.14);
+  --rs-border: #213830;
+  --rs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --rs-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  background-color: var(--rs-bg);
+  color: var(--rs-fg);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--rs-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
