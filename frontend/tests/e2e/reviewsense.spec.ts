@@ -50,6 +50,8 @@ test.describe("ReviewSense Reference Consumer SaaS E2E & Accessibility", () => {
     await advBtn.click();
     await expect(advBtn).toHaveAttribute("aria-expanded", "true");
     await expect(page.getByText(/Star Rating Breakdown/i)).toBeVisible();
+    await page.getByRole("button", { name: /Camera/i }).first().click();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "02b-feature-analytics-expanded.png"), fullPage: true });
 
     const axeResults = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(
@@ -70,6 +72,23 @@ test.describe("ReviewSense Reference Consumer SaaS E2E & Accessibility", () => {
       await expect(page.getByRole("button", { name: preset, exact: true })).toBeVisible();
     }
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04-analyze-desktop.png"), fullPage: true });
+
+    // Capture live batch collection progress state (Myntra 50-review durable batching)
+    await page.getByRole("button", { name: /Myntra/i }).click();
+    await page.getByRole("button", { name: /Use sample Myntra link/i }).click();
+    await page.getByRole("button", { name: "50", exact: true }).click();
+    await page.getByRole("button", { name: /Start Review Analysis/i }).click();
+    await expect(page.getByText(/Batch:|Analyzed:/i).first()).toBeVisible({ timeout: 15000 });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "04b-collection-progress.png"), fullPage: false });
+    const pauseBtn = page.getByRole("button", { name: /^Pause$/i });
+    if (await pauseBtn.isVisible().catch(() => false)) {
+      await pauseBtn.click();
+    } else {
+      const cancelBtn = page.getByRole("button", { name: /^Cancel$/i });
+      if (await cancelBtn.isVisible().catch(() => false)) {
+        await cancelBtn.click();
+      }
+    }
 
     await page.getByRole("button", { name: /CSV \/ Paste Text/i }).click();
     await page.fill("#import-title", "Ref Test Kurti");

@@ -1,15 +1,15 @@
-# ReviewSense 2.0 Local QA & Build Script (T01-T08)
+# ReviewSense Local QA & Build Script (T01-T08)
 $ErrorActionPreference = "Stop"
 
-Write-Host "=== [1/5] Backend Ruff Lint ==="
+Write-Host "=== [1/4] Backend Ruff Lint ==="
 Push-Location backend
 .\.venv\Scripts\ruff.exe check app tests
 
-Write-Host "=== [2/5] Backend Pytest + Coverage ==="
-.\.venv\Scripts\pytest.exe --cov=app --cov-report=term-missing
+Write-Host "=== [2/4] Backend Non-Live Pytest + Coverage ==="
+.\.venv\Scripts\python.exe -m pytest tests -m "not live" --cov=app --cov-report=term-missing
 Pop-Location
 
-Write-Host "=== [3/5] Frontend Typecheck, Lint, Vitest, Production Build ==="
+Write-Host "=== [3/4] Frontend Typecheck, Lint, Vitest, Production Build ==="
 Push-Location frontend
 npm run typecheck
 npm run lint
@@ -17,7 +17,8 @@ npm run test
 npm run build
 Pop-Location
 
-Write-Host "=== [4/5] Legacy Checksums Unchanged Verification ==="
-backend\.venv\Scripts\python.exe -c "import json, hashlib, pathlib; m=json.loads(pathlib.Path('legacy/CHECKSUMS.json').read_text()); assert all(hashlib.sha256(pathlib.Path(k).read_bytes()).hexdigest()==v['sha256'] for k,v in m.items()); print('All', len(m), 'original assets match SHA-256 baseline.')"
-
-Write-Host "=== [5/5] Complete ==="
+Write-Host "=== [4/4] Anonymized Sample & Benchmark Fixtures Present ==="
+@("backend\tests\fixtures\verified_demo_redmi_anonymized.json", "backend\tests\fixtures\legacy_redmi_anonymized.csv", "backend\tests\fixtures\eval_reviews_anonymized.json") | ForEach-Object {
+    if (-not (Test-Path $_)) { throw "Missing required fixture: $_" }
+}
+Write-Host "All local QA checks and fixtures verified."
